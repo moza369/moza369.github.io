@@ -1,0 +1,108 @@
+baseURL = 'https://moza369.github.io/'
+locale = 'en-us'
+title = 'MOZA'
+theme = 'moza'
+
+# Pagination
+[pagination]
+  pagerSize = 12
+
+# Taxonomies
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+# Markup configuration
+[markup]
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    noClasses = false
+    style = 'github'
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+# Output formats
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+# Menu: one flat bar (domain pages stay reachable from the footer)
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 1
+  [[menus.main]]
+    name = 'Projects'
+    pageRef = '/projects/'
+    weight = 2
+  [[menus.main]]
+    name = 'Blog'
+    pageRef = '/blog/'
+    weight = 3
+  [[menus.main]]
+    name = 'Skills'
+    pageRef = '/skills/'
+    weight = 4
+  [[menus.main]]
+    name = 'Certifications'
+    pageRef = '/achievements/'
+    weight = 5
+  [[menus.main]]
+    name = 'About'
+    pageRef = '/about/'
+    weight = 6
+  [[menus.main]]
+    name = 'Contact'
+    pageRef = '/contact/'
+    weight = 7
+
+# Site params
+[params]
+  description = 'AI Engineering · Data Science · Generative AI · Big Data · Cybersecurity'
+  author = 'MOZA'
+  authorFullName = 'Mohamed Zahir'
+  email = 'zahirmohamed687@gmail.com'
+  mainSections = ['writeups', 'ctfs', 'blog']
+  hero_title = 'Mohamed Zahir'
+  hero_subtitle = 'AI ENGINEERING · DATA SCIENCE · GENERATIVE AI · BIG DATA · CYBERSECURITY'
+  hero_focus = 'AI Engineering & Data Science · Generative AI, Machine Learning & Cybersecurity'
+  hero_desc = "Master's student in AI with a software engineering background. I build machine learning and generative AI projects, and write up what I find in bug bounty, CTFs and AI security."
+  university = "Master's Student in MIATE · Faculty of Applied Sciences of Nador"
+  location = 'Morocco · Open to relevant opportunities'
+  pfe_availability = 'Available for a 6-month PFE internship from February 15, 2027'
+  cv_url = '/cv/'
+
+  [params.social]
+    github = 'https://github.com/moza369'
+    twitter = 'https://x.com/M0ZA369'
+    linkedin = 'https://www.linkedin.com/in/mohamed-zahir-24b607295'
+    hackerone = 'https://hackerone.com/m0za369'
+    bugcrowd = 'https://bugcrowd.com/h/moza369'
+    intigriti = 'https://app.intigriti.com/researcher/profile/moza'
+    hackthebox = 'https://app.hackthebox.com/users/610738'
+    hackthebox_profile = 'https://profile.hackthebox.com/profile/019d2539-7238-72cc-b210-b8147cbbdf43'
+    tryhackme = 'https://tryhackme.com/p/moza369'
+    ctftime = 'https://ctftime.org/user/182864'
+    picoctf = 'https://play.picoctf.org/users/moza369'
+
+# Related content
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = 'categories'
+    weight = 100
+  [[related.indices]]
+    name = 'tags'
+    weight = 80
+  [[related.indices]]
+    name = 'date'
+    weight = 10

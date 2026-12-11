@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0f172a"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/><line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="500"/><line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+  <text x="48" y="60" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="1.5">SECURITY AUTOMATION · RECONNAISSANCE</text>
+  <text x="48" y="96" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f8fafc">Ciora — Automated Attack Surface Pipeline</text>
+
+  <g font-family="Inter, system-ui, sans-serif" text-anchor="middle">
+    <rect x="48" y="160" width="160" height="140" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="128" y="214" font-size="15" font-weight="700" fill="#f8fafc">Scope Ingestion</text>
+    <text x="128" y="240" font-size="12" fill="#94a3b8">HackerOne API</text>
+    <text x="128" y="260" font-size="12" fill="#94a3b8">Asset Parsing</text>
+
+    <path d="M214 230 L242 230" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="248" y="160" width="160" height="140" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="328" y="214" font-size="15" font-weight="700" fill="#f8fafc">Enumeration</text>
+    <text x="328" y="240" font-size="12" fill="#94a3b8">Subfinder · Amass</text>
+    <text x="328" y="260" font-size="12" fill="#94a3b8">Assetfinder</text>
+
+    <path d="M414 230 L442 230" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="448" y="160" width="160" height="140" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="528" y="214" font-size="15" font-weight="700" fill="#f8fafc">DNS Resolution</text>
+    <text x="528" y="240" font-size="12" fill="#94a3b8">ShuffleDNS</text>
+    <text x="528" y="260" font-size="12" fill="#94a3b8">Wildcard Filtering</text>
+
+    <path d="M614 230 L642 230" stroke="#38bdf8" stroke-width="2"/>
+
+    <rect x="648" y="160" width="104" height="140" rx="12" fill="#2563eb"/>
+    <text x="700" y="220" font-size="15" font-weight="700" fill="#ffffff">Clean</text>
+    <text x="700" y="242" font-size="15" font-weight="700" fill="#ffffff">Targets</text>
+  </g>
+
+  <rect x="48" y="345" width="704" height="90" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="76" y="382" font-family="JetBrains Mono, monospace" font-size="13" fill="#38bdf8">$ ./ciora.sh --program target --enum --resolve</text>
+  <text x="76" y="410" font-family="JetBrains Mono, monospace" font-size="12" fill="#94a3b8">Bash · Linux · Go Security Tooling · Automated Bug Bounty Scope Management</text>
+</svg>

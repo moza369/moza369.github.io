@@ -1,0 +1,19 @@
+{{- $cat := . -}}
+{{- $groups := slice -}}
+{{- if $cat.subcategories }}{{ $groups = $cat.subcategories }}{{ else }}{{ $groups = slice (dict "name" "" "skills" $cat.skills) }}{{ end -}}
+<section class="sk-card" id="skill-{{ $cat.id }}">
+  <header class="sk-head">
+    <h2>{{ $cat.name }}</h2>
+    {{ with $cat.summary }}<p>{{ . }}</p>{{ end }}
+  </header>
+  {{ range $groups }}
+  <div class="sk-group">
+    {{ with .name }}<h3>{{ . }}</h3>{{ end }}
+    <ul class="sk-tags">
+      {{ range where .skills "level" "practical" }}<li class="sk-tag sk-core">{{ .name }}</li>{{ end }}
+      {{ range where .skills "level" "working" }}<li class="sk-tag">{{ .name }}</li>{{ end }}
+      {{ range where .skills "level" "learning" }}<li class="sk-tag sk-learning">{{ .name }}<span class="sk-sr"> (learning)</span></li>{{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</section>

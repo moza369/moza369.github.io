@@ -1,0 +1,16 @@
+{{- $item := . -}}
+<div class="learning-path-card">
+  <div class="learning-path-header">
+    <div>
+      <h3 class="learning-path-title">{{ $item.full_title | default $item.title }}</h3>
+      <span class="learning-path-provider">{{ $item.provider }}</span>
+    </div>
+    <span class="learning-path-status learning-status-{{ $item.badge_type | default "progress" }}">{{ $item.status }}</span>
+  </div>
+  <div class="progress-bar-row">
+    <div class="progress-bar" data-progress="{{ $item.progress }}" role="progressbar" aria-valuenow="{{ $item.progress }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ $item.title }} progress">
+      <div class="progress-bar-fill" style="--bar-color: {{ $item.accent | default "var(--color-accent)" }}"></div>
+    </div>
+    <span class="progress-value">{{ $item.progress }}%</span>
+  </div>
+</div>

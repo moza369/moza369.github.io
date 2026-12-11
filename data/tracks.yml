@@ -1,0 +1,10 @@
+# Blog topics. A post's track comes from its section (writeups = bug-bounty, ctfs = ctf)
+# or from `track:` in its front matter (use ai / ai-security for AI posts).
+- id: bug-bounty
+  label: "Bug bounty"
+- id: ctf
+  label: "CTF & machines"
+- id: ai
+  label: "AI engineering"
+- id: ai-security
+  label: "AI security"

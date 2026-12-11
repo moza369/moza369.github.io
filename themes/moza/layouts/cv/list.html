@@ -1,0 +1,140 @@
+{{ define "main" }}
+<div class="cv-page">
+  <div class="section-inner">
+    <div class="cv-toolbar no-print">
+      <a href="/" class="project-link">&larr; Back to Portfolio</a>
+      <div class="cv-toolbar-actions">
+        <a href="/contact/" class="hero-btn hero-btn-secondary">Contact</a>
+        <button class="hero-btn hero-btn-primary" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <article class="cv-sheet">
+      <!-- Executive Resume Header -->
+      <header class="cv-header">
+        <div class="cv-header-id">
+          <img src="/avatar/avatar.webp" alt="Mohamed Zahir" class="cv-avatar">
+          <div>
+            <span class="cv-pfe-pill">Available for 6-month PFE · from Feb 15, 2027</span>
+            <h1 class="cv-name">Mohamed Zahir</h1>
+            <p class="cv-role">AI Engineering · Data Science · Generative AI · Big Data · Cybersecurity</p>
+            <p class="cv-sub">Master's Student (MIATE) · Faculty of Applied Sciences of Nador, Morocco</p>
+          </div>
+        </div>
+        <div class="cv-contacts">
+          <div><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></div>
+          <div><a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener">github.com/moza369</a></div>
+          <div><a href="{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener">linkedin.com/in/mohamed-zahir-24b607295</a></div>
+          <div><a href="https://moza369.github.io/" target="_blank" rel="noopener">moza369.github.io</a></div>
+          <div>Morocco · Open to relevant opportunities</div>
+        </div>
+      </header>
+
+      <!-- Two-Column Resume Body -->
+      <div class="cv-columns">
+        <!-- Main Column -->
+        <div class="cv-main-col">
+          <section class="cv-section">
+            <h2>Executive Summary</h2>
+            <p>{{ .Site.Params.hero_desc }}</p>
+          </section>
+
+          <section class="cv-section">
+            <h2>Education</h2>
+            <div class="cv-item">
+              <div class="cv-item-head">
+                <strong>Master's — Artificial Intelligence &amp; Emerging Technologies (MIATE)</strong>
+                <span>Dec 2025 – Jul 2027</span>
+              </div>
+              <p class="cv-item-meta">Faculty of Applied Sciences of Nador · Université Mohammed Premier</p>
+              <p>Machine Learning, Deep Learning, NLP, Computer Vision, Generative and Agentic AI, AI Model Security, AI for Cybersecurity, Big Data and Cloud Computing.</p>
+              <details class="master-modules"><summary>Master modules</summary>{{ range hugo.Data.master.semesters }}<p><strong>{{ .name }}:</strong> {{ delimit .modules ", " }}.</p>{{ end }}</details>
+            </div>
+            <div class="cv-item">
+              <div class="cv-item-head">
+                <strong>Licence Sciences et Techniques — Génie Logiciel</strong>
+                <span>Sep 2024 – Jul 2025</span>
+              </div>
+              <p class="cv-item-meta">Faculty of Sciences and Technology of Errachidia</p>
+              <p>Software engineering foundations, algorithms, relational databases, web applications, and backend architecture.</p>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2>Key Technical Projects</h2>
+            {{ range first 5 ((where .Site.RegularPages "Type" "projects").ByWeight) }}
+            <div class="cv-item">
+              <div class="cv-item-head">
+                <strong><a href="{{ .Permalink }}">{{ .Title }}</a></strong>
+                <span>{{ .Date.Format "Jan 2006" }}</span>
+              </div>
+              <p>{{ .Description }}</p>
+              {{ with .Params.tech }}<p class="cv-tech-line">{{ delimit . " · " }}</p>{{ end }}
+            </div>
+            {{ end }}
+          </section>
+
+          <section class="cv-section">
+            <h2>Independent Security Research &amp; CTFs</h2>
+            <ul class="cv-list">
+              <li><strong>Bug Bounty &amp; Responsible Disclosure:</strong> {{ len (where .Site.RegularPages "Type" "writeups") }} published security writeups covering Web/API testing, access control, authentication, CSRF/IDOR, stored XSS, and SQL injection.</li>
+              <li><strong>CTF Competitions:</strong> {{ len (where .Site.RegularPages "Type" "ctfs") }} documented challenge writeups across NahamCon, BroncoCTF, Root-Me, and BugForge.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Sidebar Column -->
+        <aside class="cv-side-col">
+          <section class="cv-section">
+            <h2>Core Stack</h2>
+            <div class="cv-skill-groups">
+              {{ range hugo.Data.skills.categories }}
+              <div class="cv-skill-box">
+                <h3>{{ .short_name }}</h3>
+                <div class="cv-pills">
+                  {{ if .subcategories }}
+                    {{ range .subcategories }}
+                      {{ range first 4 .skills }}<span class="cv-pill">{{ .name }}</span>{{ end }}
+                    {{ end }}
+                  {{ else }}
+                    {{ range first 8 .skills }}<span class="cv-pill">{{ .name }}</span>{{ end }}
+                  {{ end }}
+                </div>
+              </div>
+              {{ end }}
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2>Verified Courses</h2>
+            <ul class="cv-compact-list">
+              {{ range hugo.Data.learning.stanford_courses }}
+              <li><strong>{{ .title }}</strong><span>{{ .institution }}</span></li>
+              {{ end }}
+              <li><strong>Intro to Generative AI &amp; LLMs</strong><span>Google Cloud</span></li>
+              <li><strong>Bug Bounty Masterclass</strong><span>Wiz</span></li>
+              <li><strong>Python Data Structures</strong><span>Univ. of Michigan / Coursera</span></li>
+              <li><strong>SQL (Basic &amp; Intermediate)</strong><span>HackerRank</span></li>
+            </ul>
+          </section>
+
+          <section class="cv-section">
+            <h2>Learning Paths</h2>
+            <ul class="cv-compact-list">
+              {{ range hugo.Data.learning.learning_paths }}
+              <li>
+                <strong>{{ .title }} ({{ .progress }}%)</strong>
+                <span>{{ .status }}</span>
+              </li>
+              {{ end }}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </article>
+  </div>
+</div>
+{{ end }}

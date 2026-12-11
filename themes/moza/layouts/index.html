@@ -1,0 +1,132 @@
+{{ define "main" }}
+{{ $projects := where .Site.RegularPages "Type" "projects" }}
+{{ $posts := where .Site.RegularPages "Type" "in" (slice "writeups" "ctfs" "research" "blog") }}
+{{ $tracks := hugo.Data.tracks }}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="section-inner">
+    <h1 class="hero-title">{{ .Site.Params.hero_title | default "Mohamed Zahir" }} <span class="hero-handle">/ MOZA</span></h1>
+    <p class="hero-role-primary">AI Engineering &amp; Security Research</p>
+    <p class="hero-tagline">Machine Learning · Generative AI · AI Security · Bug Bounty &amp; CTFs</p>
+    <p class="hero-desc">{{ .Site.Params.hero_desc }}</p>
+    <div class="hero-actions">
+      <a href="{{ "projects/" | relURL }}" class="hero-btn hero-btn-primary">View projects</a>
+      <a href="{{ "blog/" | relURL }}" class="hero-btn hero-btn-secondary">Read the blog</a>
+      <a href="{{ "cv/" | relURL }}" class="hero-btn hero-btn-secondary">CV</a>
+      <a href="{{ "contact/" | relURL }}" class="hero-btn hero-btn-secondary">Contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- At a glance -->
+<section class="home-block">
+  <div class="section-inner">
+    <dl class="facts-strip">
+      <div><dt>Studying</dt><dd>Master's in AI, MIATE<span>Faculty of Applied Sciences, Nador</span></dd></div>
+      <div><dt>Background</dt><dd>Software engineering<span>Python, SQL, APIs</span></dd></div>
+      <div><dt>Focus</dt><dd>ML, GenAI, AI security<span>Computer vision, big data, local LLMs</span></dd></div>
+      <div><dt>Writing</dt><dd>{{ len (where $posts "Type" "writeups") }} bug bounty, {{ len (where $posts "Type" "ctfs") }} CTF<span>Reports and walkthroughs</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Featured projects -->
+<section class="home-block">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-heading">Featured projects</h2>
+      <a href="{{ "projects/" | relURL }}" class="section-more">All {{ len $projects }} projects →</a>
+    </div>
+    <div class="projects-grid projects-grid-3">
+      {{ range first 3 (where $projects "Params.featured" true).ByWeight }}{{ partial "project-card.html" . }}{{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- In progress -->
+{{ $wip := where $projects "Params.status" "In Progress" }}
+{{ with $wip }}
+<section class="home-block">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-heading">Currently building</h2>
+      <a href="{{ "projects/" | relURL }}" class="section-more">All projects →</a>
+    </div>
+    <ul class="post-list">
+      {{ range .ByWeight }}
+      <li>
+        <a href="{{ .RelPermalink }}" class="post-list-title">{{ index (split .Title ": ") 1 | default .Title }}</a>
+        <span class="post-list-meta"><span class="track-badge">{{ with .Params.tech }}{{ delimit (first 3 .) ", " }}{{ end }}</span><span class="project-status project-status-in-progress">In progress</span></span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+<!-- Skills at a glance -->
+<section class="home-block">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-heading">Skills at a glance</h2>
+      <a href="{{ "skills/" | relURL }}" class="section-more">Full skills →</a>
+    </div>
+    <div class="glance-skills">
+      {{ range hugo.Data.skills.categories }}
+      {{ $core := slice }}{{ $all := 0 }}
+      {{ if .subcategories }}{{ range .subcategories }}{{ $all = add $all (len .skills) }}{{ range where .skills "level" "practical" }}{{ $core = $core | append .name }}{{ end }}{{ end }}
+      {{ else }}{{ $all = len .skills }}{{ range where .skills "level" "practical" }}{{ $core = $core | append .name }}{{ end }}{{ end }}
+      {{ $core = uniq $core }}
+      <a class="glance-skill" href="{{ "skills/" | relURL }}#skill-{{ .id }}">
+        <h3>{{ .short_name }}</h3>
+        <ul class="sk-tags">
+          {{ if .highlights }}
+            {{ range .highlights }}<li class="sk-tag sk-core">{{ . }}</li>{{ end }}
+          {{ else }}
+            {{ range first 5 $core }}<li class="sk-tag sk-core">{{ . }}</li>{{ end }}
+            {{ if gt (len $core) 5 }}<li class="sk-tag sk-more">+{{ sub $all 5 }} more</li>{{ end }}
+          {{ end }}
+        </ul>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section class="home-block">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-heading">From the blog</h2>
+      <a href="{{ "blog/" | relURL }}" class="section-more">All posts →</a>
+    </div>
+    <ul class="post-list">
+      {{ range first 6 $posts.ByDate.Reverse }}
+      {{ $tid := partial "track.html" . }}
+      <li>
+        <a href="{{ .RelPermalink }}" class="post-list-title">{{ .Title }}</a>
+        <span class="post-list-meta">
+          {{ range $tracks }}{{ if eq .id $tid }}<span class="track-badge track-{{ .id }}">{{ .label }}</span>{{ end }}{{ end }}
+          {{ with .Params.severity }}<span class="sev sev-{{ lower . }}">{{ . }}</span>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+        </span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<!-- Training -->
+<section class="home-block">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-heading">Currently training</h2>
+      <a href="{{ "achievements/" | relURL }}" class="section-more">Certifications →</a>
+    </div>
+    <div class="learning-paths-grid learning-paths-compact">
+      {{ range hugo.Data.learning.learning_paths }}{{ partial "progress-card.html" . }}{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

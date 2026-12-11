@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="skills-page">
+  <div class="section-inner">
+    <header class="list-header">
+      <h1 class="list-title">{{ .Title }}</h1>
+      <p class="list-desc">The blue tags are what I use hands-on. Grey tags are working knowledge, and dashed tags are what I'm still learning.</p>
+      <div class="project-filters skill-jump-bar" aria-label="Filter skill categories">
+        <button class="filter-pill active" data-skill-filter="all">All</button>
+        {{ range hugo.Data.skills.categories }}<button class="filter-pill" data-skill-filter="{{ .id }}">{{ .short_name }}</button>{{ end }}
+      </div>
+    </header>
+    <div class="sk-grid">
+      {{ range hugo.Data.skills.categories }}
+      <div class="skill-category-wrapper" data-skill-cat="{{ .id }}">{{ partial "skill-group.html" . }}</div>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

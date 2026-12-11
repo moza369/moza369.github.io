@@ -1,0 +1,7 @@
+{{- $t := .Params.track -}}
+{{- if not $t -}}
+  {{- if eq .Type "writeups" }}{{ $t = "bug-bounty" }}
+  {{- else if eq .Type "ctfs" }}{{ $t = "ctf" }}
+  {{- else }}{{ $t = "ai" }}{{ end -}}
+{{- end -}}
+{{- return $t -}}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/><line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="160" y1="0" x2="160" y2="500"/><line x1="320" y1="0" x2="320" y2="500"/>
+    <line x1="480" y1="0" x2="480" y2="500"/><line x1="640" y1="0" x2="640" y2="500"/>
+  </g>
+  <!-- Title bar -->
+  <text x="48" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#2563eb" letter-spacing="1.5">BIG DATA &amp; MACHINE LEARNING PIPELINE</text>
+  <text x="48" y="88" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800" fill="#0f172a">E-Commerce Customer Segmentation (RFM)</text>
+
+  <!-- Left: Cluster Scatter Preview -->
+  <rect x="48" y="120" width="340" height="240" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="68" y="148" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">K-Means Clusters (K=2 · Silhouette 0.6238)</text>
+  <!-- Axes -->
+  <line x1="80" y1="330" x2="364" y2="330" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="80" y1="170" x2="80" y2="330" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Cluster 0 (High Value) -->
+  <g fill="#2563eb" opacity="0.82">
+    <circle cx="260" cy="210" r="6"/><circle cx="285" cy="195" r="7"/><circle cx="305" cy="215" r="5"/>
+    <circle cx="272" cy="235" r="6"/><circle cx="318" cy="198" r="8"/><circle cx="295" cy="228" r="6"/>
+    <circle cx="332" cy="218" r="5"/><circle cx="250" cy="225" r="5"/><circle cx="310" cy="186" r="6"/>
+  </g>
+  <!-- Cluster 1 (Low Frequency) -->
+  <g fill="#0ea5e9" opacity="0.72">
+    <circle cx="125" cy="290" r="6"/><circle cx="145" cy="275" r="7"/><circle cx="165" cy="298" r="6"/>
+    <circle cx="115" cy="306" r="5"/><circle cx="155" cy="260" r="5"/><circle cx="180" cy="282" r="7"/>
+    <circle cx="138" cy="312" r="6"/><circle cx="192" cy="302" r="5"/><circle cx="170" cy="312" r="6"/>
+  </g>
+  <text x="235" y="180" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#2563eb">Cluster 0 (38.13%)</text>
+  <text x="100" y="250" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0284c7">Cluster 1 (61.87%)</text>
+
+  <!-- Right: Model & Pipeline Metrics -->
+  <rect x="412" y="120" width="340" height="112" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="432" y="148" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">Silhouette Score Comparison</text>
+  <text x="432" y="178" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">K-Means (K=2)</text>
+  <rect x="540" y="166" width="145" height="14" rx="7" fill="url(#accent)"/>
+  <text x="695" y="178" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#2563eb">0.6238</text>
+  <text x="432" y="208" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">Agglomerative</text>
+  <rect x="540" y="196" width="129" height="14" rx="7" fill="#94a3b8"/>
+  <text x="695" y="208" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#475569">0.5567</text>
+
+  <rect x="412" y="248" width="340" height="112" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="432" y="276" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155">UCI Online Retail Dataset</text>
+  <text x="432" y="306" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" fill="#0f172a">392,692</text>
+  <text x="546" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#64748b">valid txns</text>
+  <text x="432" y="336" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#2563eb">4,338</text>
+  <text x="502" y="336" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#64748b">customers segmented</text>
+
+  <!-- Bottom Architecture Flow -->
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="48" y="390" width="145" height="58" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120" y="423" fill="#0f172a">PySpark ETL</text>
+    <path d="M198 419 L226 419" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="234" y="390" width="145" height="58" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="306" y="423" fill="#0f172a">RFM + MLlib</text>
+    <path d="M384 419 L412 419" stroke="#2563eb" stroke-width="2"/>
+
+    <rect x="420" y="390" width="145" height="58" rx="10" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.5"/>
+    <text x="492" y="423" fill="#0f172a">Parquet Store</text>
+    <path d="M570 419 L598 419" stroke="#0ea5e9" stroke-width="2"/>
+
+    <rect x="606" y="390" width="146" height="58" rx="10" fill="#2563eb"/>
+    <text x="679" y="416" fill="#ffffff">Kafka + Spark</text>
+    <text x="679" y="434" fill="#dbeafe" font-size="10">Structured Streaming</text>
+  </g>
+</svg>

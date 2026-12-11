@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#eff6ff"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<text x="48" y="70" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#2563eb" letter-spacing="1.5">ROBOTICS · MSC S3</text>
+<text x="48" y="140" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="800" fill="#0f172a">ROS 2 Autonomous Robot</text>
+<rect x="48" y="370" width="73" height="32" rx="16" fill="#ffffff" stroke="#cbd5e1"/><text x="84.5" y="391" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#334155">ROS 2</text>
+<rect x="131" y="370" width="82" height="32" rx="16" fill="#ffffff" stroke="#cbd5e1"/><text x="172.0" y="391" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#334155">Python</text>
+<rect x="223" y="370" width="82" height="32" rx="16" fill="#ffffff" stroke="#cbd5e1"/><text x="264.0" y="391" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#334155">Gazebo</text>
+<rect x="315" y="370" width="64" height="32" rx="16" fill="#ffffff" stroke="#cbd5e1"/><text x="347.0" y="391" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#334155">RViz</text>
+<text x="48" y="470" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#d97706" letter-spacing="1.2">IN PROGRESS</text></svg>

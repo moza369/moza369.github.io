@@ -1,0 +1,156 @@
+<div class="ds-showcase" id="ds-showcase">
+  <!-- 10-Step Data Lifecycle Interactive Explorer -->
+  <div class="ds-lifecycle-block">
+    <div class="ds-block-header">
+      <h3>End-to-End Data Science Lifecycle</h3>
+      <p>Click any stage to inspect methods, tools, and engineering outputs.</p>
+    </div>
+    <div class="lifecycle-steps" role="tablist" aria-label="Data Science Lifecycle Stages">
+      <button class="lifecycle-step active" data-stage="0" role="tab" aria-selected="true"><span>01</span> Data Collection</button>
+      <button class="lifecycle-step" data-stage="1" role="tab" aria-selected="false"><span>02</span> Data Cleaning</button>
+      <button class="lifecycle-step" data-stage="2" role="tab" aria-selected="false"><span>03</span> Preprocessing</button>
+      <button class="lifecycle-step" data-stage="3" role="tab" aria-selected="false"><span>04</span> EDA</button>
+      <button class="lifecycle-step" data-stage="4" role="tab" aria-selected="false"><span>05</span> Statistical Analysis</button>
+      <button class="lifecycle-step" data-stage="5" role="tab" aria-selected="false"><span>06</span> Feature Engineering</button>
+      <button class="lifecycle-step" data-stage="6" role="tab" aria-selected="false"><span>07</span> Model Development</button>
+      <button class="lifecycle-step" data-stage="7" role="tab" aria-selected="false"><span>08</span> Model Evaluation</button>
+      <button class="lifecycle-step" data-stage="8" role="tab" aria-selected="false"><span>09</span> Visualization</button>
+      <button class="lifecycle-step" data-stage="9" role="tab" aria-selected="false"><span>10</span> Insights</button>
+    </div>
+    <div class="lifecycle-detail" id="lifecycle-detail" role="tabpanel">
+      <div class="lifecycle-detail-badge">Stage 01 / 10</div>
+      <h4 class="lifecycle-detail-title">Data Collection &amp; Ingestion</h4>
+      <p class="lifecycle-detail-desc">Ingesting structured, semi-structured, and streaming datasets from relational databases, CSV/Parquet archives, REST APIs, and Kafka event streams with schema validation.</p>
+      <div class="lifecycle-detail-tools">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">PySpark</span>
+        <span class="tech-tag">Apache Kafka</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real Project Dashboard: E-Commerce Customer Segmentation -->
+  <div class="ds-dashboard-block">
+    <div class="ds-block-header">
+      <div class="ds-header-row">
+        <div>
+          <span class="ds-source-badge ds-badge-real">Real Project Results · UCI Online Retail</span>
+          <h3>Analytical Dashboard — E-Commerce Customer Segmentation</h3>
+          <p>Metrics directly from my <a href="/projects/customer-segmentation/">PySpark &amp; MLlib Customer Segmentation</a> project (541,909 raw rows &rarr; 392,692 valid transactions across 4,338 customers).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary Strip -->
+    <div class="ds-kpi-grid">
+      <div class="ds-kpi-card">
+        <span class="ds-kpi-label">Raw &rarr; Valid Txns</span>
+        <span class="ds-kpi-value">392,692</span>
+        <span class="ds-kpi-sub">72.5% retained after cleaning</span>
+      </div>
+      <div class="ds-kpi-card">
+        <span class="ds-kpi-label">Unique Customers</span>
+        <span class="ds-kpi-value">4,338</span>
+        <span class="ds-kpi-sub">18,532 invoices · 3,665 products</span>
+      </div>
+      <div class="ds-kpi-card">
+        <span class="ds-kpi-label">Best Silhouette (K=2)</span>
+        <span class="ds-kpi-value">0.6238</span>
+        <span class="ds-kpi-sub">K-Means vs 0.5567 Ward</span>
+      </div>
+      <div class="ds-kpi-card">
+        <span class="ds-kpi-label">High-Value Segment</span>
+        <span class="ds-kpi-value">38.13%</span>
+        <span class="ds-kpi-sub">1,654 customers · 4,566.18 avg</span>
+      </div>
+    </div>
+
+    <div class="ds-charts-grid">
+      <!-- Chart 1: Model Comparison (Real Data) -->
+      <div class="ds-chart-card">
+        <div class="ds-chart-top">
+          <div>
+            <h4>Model Evaluation &amp; K Selection</h4>
+            <p class="ds-chart-sub">Squared Euclidean Silhouette Score comparison</p>
+          </div>
+          <div class="ds-chart-toggle" data-chart="model">
+            <button class="chart-toggle-btn active" data-mode="algorithms">Algorithms (K=2)</button>
+            <button class="chart-toggle-btn" data-mode="clusters">Cluster Split</button>
+          </div>
+        </div>
+        <div class="ds-svg-wrap" id="ds-model-chart"></div>
+      </div>
+
+      <!-- Chart 2: RFM Cluster Profiles (Real Data) -->
+      <div class="ds-chart-card">
+        <div class="ds-chart-top">
+          <div>
+            <h4>Customer Cluster Profiles (RFM)</h4>
+            <p class="ds-chart-sub">Cluster 0 (High-Value) vs Cluster 1 (Low-Frequency)</p>
+          </div>
+          <div class="ds-chart-toggle" data-chart="rfm">
+            <button class="chart-toggle-btn active" data-metric="monetary">Monetary</button>
+            <button class="chart-toggle-btn" data-metric="frequency">Frequency</button>
+            <button class="chart-toggle-btn" data-metric="recency">Recency</button>
+          </div>
+        </div>
+        <div class="ds-svg-wrap" id="ds-rfm-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Illustrative Demonstration Charts (Explicitly Labeled) -->
+  <div class="ds-dashboard-block">
+    <div class="ds-block-header">
+      <span class="ds-source-badge ds-badge-demo">Demonstration Dataset · Illustrative Example</span>
+      <h3>Interactive EDA &amp; Statistical Plots</h3>
+      <p>Interactive demonstrations illustrating skewed vs. log-transformed distributions, feature correlation heatmaps, and standardized cluster separation.</p>
+    </div>
+
+    <div class="ds-charts-grid ds-charts-grid-3">
+      <!-- Chart 3: Distribution Plot -->
+      <div class="ds-chart-card">
+        <div class="ds-chart-top">
+          <div>
+            <h4>Feature Distribution</h4>
+            <p class="ds-chart-sub">Demo: Skewed raw spend vs log1p transform</p>
+          </div>
+          <div class="ds-chart-toggle" data-chart="dist">
+            <button class="chart-toggle-btn active" data-dist="raw">Raw</button>
+            <button class="chart-toggle-btn" data-dist="log">Log1p</button>
+          </div>
+        </div>
+        <div class="ds-svg-wrap" id="ds-dist-chart"></div>
+      </div>
+
+      <!-- Chart 4: Correlation Heatmap -->
+      <div class="ds-chart-card">
+        <div class="ds-chart-top">
+          <div>
+            <h4>Correlation Heatmap</h4>
+            <p class="ds-chart-sub">Demo: Hover cells to inspect Pearson <em>r</em></p>
+          </div>
+        </div>
+        <div class="ds-svg-wrap" id="ds-heatmap-chart"></div>
+        <div class="ds-chart-readout" id="ds-heatmap-readout">Hover a cell to inspect correlation</div>
+      </div>
+
+      <!-- Chart 5: Cluster Scatter -->
+      <div class="ds-chart-card">
+        <div class="ds-chart-top">
+          <div>
+            <h4>Cluster Visualization</h4>
+            <p class="ds-chart-sub">Demo: Standardized PCA projection</p>
+          </div>
+          <div class="ds-chart-toggle" data-chart="scatter">
+            <button class="chart-toggle-btn active" data-cluster="all">All</button>
+            <button class="chart-toggle-btn" data-cluster="0">C0</button>
+            <button class="chart-toggle-btn" data-cluster="1">C1</button>
+          </div>
+        </div>
+        <div class="ds-svg-wrap" id="ds-scatter-chart"></div>
+      </div>
+    </div>
+  </div>
+</div>

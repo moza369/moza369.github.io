@@ -1,0 +1,175 @@
+{{ define "main" }}
+<div class="achievements-page">
+  <div class="section-inner">
+    <header class="list-header">
+      <h1 class="list-title">{{ .Title }}</h1>
+      <p class="list-desc">{{ .Description }}</p>
+      <div class="cert-status-legend">
+        <span class="learning-path-status learning-status-completed">Completed Certification</span>
+        <span class="learning-path-status learning-status-pending">Path completed — certification pending</span>
+        <span class="learning-path-status learning-status-progress">In progress</span>
+      </div>
+    </header>
+
+    <!-- Security profiles: live HTB profile + platform links -->
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">Security profiles</h2>
+      <div class="profile-links">
+        {{ range slice (dict "k" "hackerone" "n" "HackerOne") (dict "k" "bugcrowd" "n" "Bugcrowd") (dict "k" "intigriti" "n" "Intigriti") (dict "k" "hackthebox" "n" "Hack The Box") (dict "k" "tryhackme" "n" "TryHackMe") (dict "k" "ctftime" "n" "CTFtime") (dict "k" "picoctf" "n" "picoCTF") }}
+          {{ $n := .n }}{{ with index $.Site.Params.social .k }}<a class="filter-pill" href="{{ . }}" target="_blank" rel="noopener">{{ $n }}</a>{{ end }}
+        {{ end }}
+      </div>
+      {{ with .Site.Params.social.hackthebox_profile }}
+      <div class="htb-embed">
+        <iframe src="{{ . }}" title="Hack The Box public profile" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+        <p class="htb-fallback">If the live profile does not load, <a href="{{ . }}" target="_blank" rel="noopener">open it on Hack The Box</a>.</p>
+      </div>
+      {{ end }}
+    </section>
+
+    <!-- 1. Ongoing & Path Progress Bars (from data/learning.yml) -->
+    {{ with hugo.Data.learning.learning_paths }}
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">📈 Training &amp; Certification Progress</h2>
+      <p class="achievement-section-sub">Path progress is tracked separately from earned certifications. Programs marked pending have not been claimed as earned certifications.</p>
+      <div class="learning-paths-grid">
+        {{ range . }}
+          {{ partial "progress-card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- 2. Stanford Online / Coursera Individual Cards -->
+    {{ with hugo.Data.learning.stanford_courses }}
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">🎓 Stanford Online / Coursera — Verified Courses</h2>
+      <div class="stanford-grid">
+        {{ range . }}
+        <div class="stanford-card">
+          <div class="stanford-card-top">
+            <span class="learning-path-status learning-status-completed">{{ .status }}</span>
+            <span class="stanford-inst">{{ .institution }}</span>
+          </div>
+          <h3 class="stanford-title">{{ .title }}</h3>
+          {{ with .file }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="stanford-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            View Verified Certificate (PDF)
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- 3. Completed Training Paths (Certification Pending) -->
+    {{ with hugo.Data.learning.completed_paths }}
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">🧭 Hack The Box — Completed Paths (Certification Pending)</h2>
+      <div class="stanford-grid">
+        {{ range . }}
+        <div class="stanford-card path-pending-card">
+          <div class="stanford-card-top">
+            <span class="learning-path-status learning-status-pending">{{ .status }}</span>
+            <span class="stanford-inst">{{ .institution }}</span>
+          </div>
+          <h3 class="stanford-title">{{ .title }}</h3>
+          <p class="path-pending-note">{{ .note }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- 4. All Verified Courses & Certificates -->
+    {{ with .Params.certs }}
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">📜 Completed Courses &amp; Certifications</h2>
+      <div class="cert-grid">
+        {{ range . }}
+        <div class="cert-item">
+          {{ if .image }}
+          <a href="{{ .image }}" target="_blank" class="cert-thumb">
+            <img src="{{ .image }}" alt="{{ .title }}" loading="lazy">
+          </a>
+          {{ else if and .file .thumb }}
+          <a href="{{ .file }}" target="_blank" class="cert-thumb">
+            <img src="{{ .thumb }}" alt="{{ .title }}" loading="lazy">
+          </a>
+          {{ else if .file }}
+          <a href="{{ .file }}" target="_blank" class="cert-thumb cert-thumb-pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>PDF Certificate</span>
+          </a>
+          {{ end }}
+          <div class="cert-info">
+            <span class="cert-verified-pill">Completed</span>
+            <h3 class="cert-title">
+              {{ if .file }}<a href="{{ .file }}" target="_blank">{{ .title }}</a>
+              {{ else if .image }}<a href="{{ .image }}" target="_blank">{{ .title }}</a>
+              {{ else }}{{ .title }}
+              {{ end }}
+            </h3>
+            {{ with .issuer }}<p class="cert-issuer">{{ . }}</p>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Competitions -->
+    {{ with .Params.competitions }}
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">Competitions &amp; hackathons</h2>
+      <ul class="comp-list">
+        {{ range . }}
+        <li>
+          <strong>{{ if .file }}<a href="{{ .file }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else if .image }}<a href="{{ .image }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</strong>
+          <span>{{ .detail }}</span>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+
+    <!-- 5. CTF Achievements -->
+    {{ with .Params.ctf_certs }}
+    <section class="achievement-section">
+      <h2 class="achievement-section-title">🏁 CTF Achievements</h2>
+      <div class="cert-grid">
+        {{ range . }}
+        <div class="cert-item">
+          {{ if .image }}
+          <a href="{{ .image }}" target="_blank" class="cert-thumb">
+            <img src="{{ .image }}" alt="{{ .title }}" loading="lazy">
+          </a>
+          {{ else if and .file .thumb }}
+          <a href="{{ .file }}" target="_blank" class="cert-thumb">
+            <img src="{{ .thumb }}" alt="{{ .title }}" loading="lazy">
+          </a>
+          {{ else if .file }}
+          <a href="{{ .file }}" target="_blank" class="cert-thumb cert-thumb-pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>PDF Certificate</span>
+          </a>
+          {{ end }}
+          <div class="cert-info">
+            <h3 class="cert-title">
+              {{ if .file }}<a href="{{ .file }}" target="_blank">{{ .title }}</a>
+              {{ else if .image }}<a href="{{ .image }}" target="_blank">{{ .title }}</a>
+              {{ else }}{{ .title }}
+              {{ end }}
+            </h3>
+            {{ with .issuer }}<p class="cert-issuer">{{ . }}</p>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <p class="footer-name">{{ .Site.Params.authorFullName | default .Site.Params.author }}</p>
+        <p class="footer-desc">{{ .Site.Params.description }}</p>
+        <p class="footer-tagline">{{ .Site.Params.pfe_availability }} · {{ .Site.Params.location }}</p>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3 class="footer-col-title">Domains</h3>
+        <ul class="footer-col-links">
+          <li><a href="/ai-ml/">AI &amp; Machine Learning</a></li>
+          <li><a href="/data-science/">Data Science &amp; Analytics</a></li>
+          <li><a href="/generative-ai/">Generative AI &amp; Agents</a></li>
+          <li><a href="/big-data/">Big Data</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/active-directory/">Active Directory</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3 class="footer-col-title">Portfolio</h3>
+        <ul class="footer-col-links">
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/skills/">Technical Skills</a></li>
+          <li><a href="/achievements/">Certifications &amp; Learning</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/cv/">CV / Resume</a></li>
+          <li><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-links">
+        {{ with .Site.Params.social.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+        {{ with .Site.Params.social.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a>{{ end }}
+        {{ with .Site.Params.social.twitter }}<a href="{{ . }}" target="_blank" rel="noopener">X / Twitter</a>{{ end }}
+        {{ with .Site.Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}
+        <a href="{{ "index.xml" | absURL }}" target="_blank" rel="noopener">RSS</a>
+      </div>
+      <p class="footer-copy">&copy; {{ now.Format "2006" }} {{ .Site.Params.authorFullName | default .Site.Params.author }}</p>
+    </div>
+  </div>
+</footer>

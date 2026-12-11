@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="list-page">
+  <div class="section-inner">
+    <header class="list-header">
+      <h1 class="list-title">{{ .Title }}</h1>
+      {{ with .Content }}
+      <div class="list-desc">{{ . }}</div>
+      {{ end }}
+
+      <div class="project-filters" role="group" aria-label="Filter projects by domain">
+        <button class="filter-pill active" data-filter="all">All ({{ len .Pages }})</button>
+        <button class="filter-pill" data-filter="ai-ml">AI &amp; Computer Vision</button>
+        <button class="filter-pill" data-filter="data-bigdata">Data Science &amp; Big Data</button>
+        <button class="filter-pill" data-filter="genai">Generative AI</button>
+        <button class="filter-pill" data-filter="cybersecurity">Cybersecurity</button>
+        <button class="filter-pill" data-filter="engineering">Software &amp; Cloud</button>
+      </div>
+    </header>
+
+    {{ if .Pages }}
+    <div class="projects-grid">
+      {{ range .Pages.ByWeight }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+    {{ else }}
+    <div class="empty-state">
+      <p>Projects coming soon. Check back later!</p>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+# Master MIATE programme (from the faculty programme sheet)
+semesters:
+  - name: "Semester 1"
+    modules: ["Foundations of AI", "Mathematics for AI", "Advanced Python for AI", "Cloud Computing", "Machine Learning", "Ethical and Legal Frameworks of AI", "English"]
+  - name: "Semester 2"
+    modules: ["NoSQL Databases", "Deep Learning", "Big Data Ecosystem", "Modern Cryptography and Blockchain", "Computer Vision", "Entrepreneurship and Communication", "Scientific Research Methodology"]
+  - name: "Semester 3"
+    modules: ["Generative and Agentic AI", "Business Intelligence", "AI Model Security", "AI for Embedded Systems", "Natural Language Processing", "AI for Cybersecurity", "Intelligent Robotic Systems and Applications"]
+  - name: "Semester 4"
+    modules: ["Final-year project: research project or professional internship"]

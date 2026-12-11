@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $posts := where .Site.RegularPages "Type" "in" (slice "writeups" "ctfs" "research" "blog") }}
+{{ $tracks := hugo.Data.tracks }}
+<div class="list-page blog-page">
+  <div class="section-inner">
+    <header class="list-header">
+      <h1 class="list-title">{{ .Title }}</h1>
+      <p class="list-desc">{{ .Description }}</p>
+    </header>
+
+    <div class="project-filters blog-filters" role="group" aria-label="Filter posts by topic" data-blog-filters>
+      <button class="filter-pill active" type="button" data-track="all" aria-pressed="true">All ({{ len $posts }})</button>
+      {{ range $tracks }}
+        {{ $id := .id }}
+        {{ $n := 0 }}
+        {{ range $posts }}{{ if eq (partial "track.html" .) $id }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+        {{ if $n }}<button class="filter-pill" type="button" data-track="{{ $id }}" aria-pressed="false">{{ .label }} ({{ $n }})</button>{{ end }}
+      {{ end }}
+    </div>
+
+    <div class="blog-list" id="blog-list">
+      {{ range $posts.ByDate.Reverse }}
+      {{ $tid := partial "track.html" . }}
+      <article class="blog-row" data-track="{{ $tid }}">
+        <time class="blog-row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <div class="blog-row-main">
+          <h2 class="blog-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{ with .Description }}<p class="blog-row-desc">{{ . }}</p>{{ end }}
+        </div>
+        <div class="blog-row-meta">
+          {{ range $tracks }}{{ if eq .id $tid }}<span class="track-badge track-{{ .id }}">{{ .label }}</span>{{ end }}{{ end }}
+          {{ with .Params.severity }}<span class="sev sev-{{ lower . }}">{{ . }}</span>{{ end }}
+          <span class="blog-row-read">{{ .ReadingTime }} min read</span>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    <p class="blog-empty" id="blog-empty" hidden>No posts in this topic yet.</p>
+    <p class="blog-note">AI engineering and AI security posts will appear here, with their own filters, as they are published.</p>
+  </div>
+</div>
+{{ end }}

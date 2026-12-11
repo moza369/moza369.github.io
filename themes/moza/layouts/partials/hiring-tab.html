@@ -1,0 +1,16 @@
+{{ if not (in (slice "cv" "contact") .Type) }}
+<aside class="hire" id="hire" aria-label="Internship availability">
+  <button class="hire-toggle" id="hire-toggle" type="button" aria-expanded="false" aria-controls="hire-panel">
+    <span class="hire-dot" aria-hidden="true"></span><span>Open to internship</span>
+  </button>
+  <div class="hire-panel" id="hire-panel" role="region" aria-label="Internship availability" hidden>
+    <button class="hire-close" id="hire-close" type="button" aria-label="Close">&times;</button>
+    <p class="hire-title">{{ .Site.Params.pfe_availability }}</p>
+    <p class="hire-text">AI engineering, data science, generative AI or AI security. {{ .Site.Params.location }}.</p>
+    <div class="hire-actions">
+      <a class="hero-btn hero-btn-primary" href="{{ "contact/" | relURL }}">Contact me</a>
+      <a class="hero-btn hero-btn-secondary" href="{{ "cv/" | relURL }}">View CV</a>
+    </div>
+  </div>
+</aside>
+{{ end }}

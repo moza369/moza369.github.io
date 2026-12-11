@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="domain-page">
+  <div class="section-inner">
+    <header class="list-header">
+      <span class="domain-eyebrow">Domain Showcase</span>
+      <h1 class="list-title">{{ .Title }}</h1>
+      <p class="list-desc">{{ .Description }}</p>
+    </header>
+
+    {{ partial "ds-showcase.html" . }}
+
+    {{ with .Content }}
+    <div class="domain-prose article-content">
+      {{ . }}
+    </div>
+    {{ end }}
+
+    <!-- Related Data Science Skills -->
+    {{ range where hugo.Data.skills.categories "id" "data-science" }}
+    <section class="domain-section">
+      <h2 class="achievement-section-title">Data Science &amp; Analytics Capabilities</h2>
+      {{ partial "skill-group.html" . }}
+    </section>
+    {{ end }}
+
+    <!-- Related Projects -->
+    <section class="domain-section">
+      <h2 class="achievement-section-title">Related Data &amp; Analytics Projects</h2>
+      <div class="projects-grid">
+        {{ range where (where .Site.RegularPages "Type" "projects") "Params.domain" "in" (slice "data-bigdata" "ai-ml") }}
+          {{ partial "project-card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+  </div>
+</div>
+{{ end }}

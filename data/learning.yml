@@ -1,0 +1,57 @@
+# Single source of truth for learning progress, path completions, and verified certifications.
+# Update percentages or add new courses here; both Homepage and /achievements/ read from this file.
+
+learning_paths:
+  - title: "HTB CWES"
+    full_title: "Hack The Box Certified Web Exploitation Specialist (CWES)"
+    provider: "Hack The Box"
+    progress: 100
+    status: "Path completed — certification pending"
+    badge_type: "pending"
+    accent: "#16a34a"
+
+  - title: "HTB CPTS"
+    full_title: "Hack The Box Certified Penetration Testing Specialist (CPTS)"
+    provider: "Hack The Box"
+    progress: 98
+    status: "Path 98% complete — certification pending"
+    badge_type: "pending"
+    accent: "#16a34a"
+
+  - title: "HTB AI Red Teamer"
+    full_title: "Hack The Box AI Red Teamer"
+    provider: "Hack The Box"
+    progress: 12
+    status: "In progress — certification pending"
+    badge_type: "progress"
+    accent: "#d97706"
+
+  - title: "IBM AI Engineering Professional Certificate"
+    full_title: "IBM AI Engineering Professional Certificate"
+    provider: "IBM / Coursera"
+    progress: 15
+    status: "In progress — certificate pending"
+    badge_type: "progress"
+    accent: "#2563eb"
+
+stanford_courses:
+  - title: "Supervised Machine Learning"
+    institution: "Stanford Online / Coursera"
+    status: "Completed"
+    file: "/images/achievements/SupervisedML.pdf"
+
+  - title: "Advanced Learning Algorithms"
+    institution: "Stanford Online / Coursera"
+    status: "Completed"
+    file: "/images/achievements/Advanced learning algorithms Coursera.pdf"
+
+completed_paths:
+  - title: "Hack The Box CWES"
+    institution: "Hack The Box"
+    status: "Path completed — certification pending"
+    note: "Curriculum completed; official certification exam pending."
+
+  - title: "Hack The Box CPTS"
+    institution: "Hack The Box"
+    status: "Path completed — certification pending"
+    note: "Path completed (98%); official certification exam pending."

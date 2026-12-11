@@ -1,0 +1,209 @@
+{{ define "main" }}
+<div class="domain-page">
+  <div class="section-inner">
+    <!-- Domain Hero Banner -->
+    <header class="domain-hero">
+      <div class="domain-hero-main">
+        {{ with .Params.eyebrow }}<span class="domain-eyebrow">{{ . }}</span>{{ end }}
+        <h1 class="domain-title">{{ .Title }}</h1>
+        {{ with .Description }}<p class="domain-lead">{{ . }}</p>{{ end }}
+        {{ with .Params.hero_actions }}
+        <div class="domain-hero-actions">
+          {{ range . }}
+          <a href="{{ .url }}" class="hero-btn {{ if .primary }}hero-btn-primary{{ else }}hero-btn-secondary{{ end }}">{{ .label }}</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+      {{ with .Params.highlights }}
+      <div class="domain-highlights">
+        {{ range . }}
+        <div class="domain-highlight-card">
+          <span class="domain-highlight-val">{{ .value }}</span>
+          <span class="domain-highlight-lbl">{{ .label }}</span>
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+    </header>
+
+    <!-- Visual Pipeline / Workflow Diagram -->
+    {{ with .Params.pipeline }}
+    <section class="domain-section">
+      <div class="domain-block-head">
+        <h2>{{ .title }}</h2>
+        {{ with .subtitle }}<p>{{ . }}</p>{{ end }}
+      </div>
+      <div class="pipeline-flow">
+        {{ range $i, $step := .steps }}
+        {{ if gt $i 0 }}<div class="pipeline-arrow" aria-hidden="true">&rarr;</div>{{ end }}
+        <div class="pipeline-node{{ if $step.highlight }} pipeline-node-accent{{ end }}">
+          <span class="pipeline-step-num">{{ printf "%02d" (add $i 1) }}</span>
+          <h3>{{ $step.title }}</h3>
+          <p>{{ $step.desc }}</p>
+          {{ with $step.tag }}<span class="pipeline-tag">{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Structured Pillar Cards -->
+    {{ with .Params.pillars }}
+    <section class="domain-section">
+      {{ with $.Params.pillars_title }}
+      <div class="domain-block-head">
+        <h2>{{ . }}</h2>
+        {{ with $.Params.pillars_subtitle }}<p>{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+      <div class="domain-pillars-grid{{ if eq (len .) 3 }} pillars-3{{ else if eq (len .) 4 }} pillars-2{{ end }}">
+        {{ range . }}
+        <div class="domain-pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-icon" aria-hidden="true">{{ .icon }}</span>
+            {{ with .badge }}
+            <span class="pillar-badge pillar-badge-{{ $.Params.badge_style | default "default" }}">{{ . }}</span>
+            {{ end }}
+          </div>
+          <h3>{{ .title }}</h3>
+          <p>{{ .desc }}</p>
+          {{ with .tags }}
+          <div class="pillar-tags">
+            {{ range . }}<span class="tech-tag">{{ . }}</span>{{ end }}
+          </div>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Optional Taxonomy / Capability Matrix -->
+    {{ with .Params.taxonomy }}
+    <section class="domain-section">
+      <div class="domain-block-head">
+        <h2>{{ $.Params.taxonomy_title | default "Focused Scope" }}</h2>
+        {{ with $.Params.taxonomy_subtitle }}<p>{{ . }}</p>{{ end }}
+      </div>
+      <div class="taxonomy-grid">
+        {{ range . }}
+        <div class="taxonomy-card">
+          <div class="taxonomy-head">
+            <h3>{{ .title }}</h3>
+            {{ with .status }}<span class="taxonomy-status">{{ . }}</span>{{ end }}
+          </div>
+          <div class="pillar-tags">
+            {{ range .items }}<span class="tech-tag">{{ . }}</span>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Focused Stack Strip + Link to Full Skills Matrix (No Duplicate Full Grids) -->
+    {{ with .Params.stack_strip }}
+    <section class="domain-section">
+      <div class="domain-stack-bar">
+        <div class="domain-stack-left">
+          <span class="domain-stack-label">Core Tools &amp; Stack</span>
+          <div class="pillar-tags">
+            {{ range . }}<span class="tech-tag">{{ . }}</span>{{ end }}
+          </div>
+        </div>
+        <a href="/skills/{{ with $.Params.skill_anchor }}#{{ . }}{{ end }}" class="section-more">Full skills matrix &rarr;</a>
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Optional Credential Tie-ins -->
+    {{ with .Params.credentials }}
+    <section class="domain-section">
+      <div class="domain-creds-strip">
+        {{ range . }}
+        <div class="domain-cred-item">
+          <div>
+            <span class="domain-cred-issuer">{{ .issuer }}</span>
+            <strong>{{ .title }}</strong>
+          </div>
+          {{ if .url }}
+          <a href="{{ .url }}" {{ if hasSuffix .url ".pdf" }}target="_blank" rel="noopener"{{ end }} class="project-link">{{ .link_label | default "View" }} &rarr;</a>
+          {{ else if .status }}
+          <span class="learning-path-status learning-status-pending">{{ .status }}</span>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Optional Concise Markdown Prose -->
+    {{ with .Content }}
+    <div class="domain-prose article-content">
+      {{ . }}
+    </div>
+    {{ end }}
+
+    <!-- Related Projects -->
+    {{ $projectDomains := .Params.project_domains }}
+    {{ if $projectDomains }}
+    {{ $matchedProjects := where (where .Site.RegularPages "Type" "projects") "Params.domain" "in" $projectDomains }}
+    {{ if $matchedProjects }}
+    <section class="domain-section">
+      <div class="section-header">
+        <h2 class="achievement-section-title">Applied Projects</h2>
+        <a href="/projects/" class="section-more">All projects &rarr;</a>
+      </div>
+      <div class="projects-grid">
+        {{ range $matchedProjects.ByWeight }}
+          {{ partial "project-card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+    {{ end }}
+
+    <!-- Security Writeups & CTFs (Cybersecurity Domain Only) -->
+    {{ if .Params.show_security_articles }}
+    <section class="domain-section">
+      <div class="section-header">
+        <h2 class="achievement-section-title">Selected Security Writeups</h2>
+        <a href="/writeups/" class="section-more">All {{ len (where .Site.RegularPages "Type" "writeups") }} writeups &rarr;</a>
+      </div>
+      <div class="article-grid">
+        {{ range first 3 (where .Site.RegularPages "Type" "writeups") }}
+          {{ partial "article-card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="domain-section">
+      <div class="section-header">
+        <h2 class="achievement-section-title">CTF Writeups</h2>
+        <a href="/ctfs/" class="section-more">All {{ len (where .Site.RegularPages "Type" "ctfs") }} CTFs &rarr;</a>
+      </div>
+      <div class="article-grid">
+        {{ range first 3 (where .Site.RegularPages "Type" "ctfs") }}
+          {{ partial "article-card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Next Domain Callout -->
+    {{ with .Params.next_banner }}
+    <section class="domain-section">
+      <a href="{{ .url }}" class="domain-next-banner">
+        <div>
+          <span class="domain-eyebrow">{{ .eyebrow }}</span>
+          <h3>{{ .title }}</h3>
+          <p>{{ .desc }}</p>
+        </div>
+        <span class="domain-next-arrow">&rarr;</span>
+      </a>
+    </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
